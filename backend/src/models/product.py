@@ -7,3 +7,8 @@ class ProductCreate(BaseModel):
     quantity: int = Field(ge=0)       # Greater Than or equal to
     price: Decimal = Field(gt=0, max_digits=7, decimal_places=2)        # Greater than 
     description: str | None = None
+
+class ProductResponse(BaseModel):
+    product: ProductCreate
+    total_value: Decimal = Field(ge=0, decimal_places=2)
+    low_stock: bool
