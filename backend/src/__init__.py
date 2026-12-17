@@ -1,0 +1,1 @@
+"""Agentic inventory management application."""
