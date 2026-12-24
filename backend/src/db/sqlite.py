@@ -1,19 +1,25 @@
 import sqlite3
-
 from pathlib import Path
+from loguru import logger
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-DATABASE_PATH = BASE_DIR / "inventory.db"    # backend/inventory.db
+DATABASE_PATH = BASE_DIR / "inventory.db"
 
 
 def get_connection() -> sqlite3.Connection:
-    # Opens the database and creates it if it doesn't exist
-    connection = sqlite3.connect(DATABASE_PATH)
-    return connection
+    try:
+        connection = sqlite3.connect(DATABASE_PATH)
+        logger.info("Database connection established")
+        return connection
+
+    except sqlite3.Error:
+        logger.exception("Failed to connect to database")
+        raise
 
 
 def initialize_database() -> None:
     connection = get_connection()
+
     try:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS products(
@@ -37,9 +43,16 @@ def initialize_database() -> None:
         """)
 
         connection.commit()
+        logger.success("Database tables initialized successfully")
+
+    except sqlite3.Error:
+        connection.rollback()
+        logger.exception("Database initialization failed")
+        raise
 
     finally:
         connection.close()
+        logger.debug("Database connection closed")
 
 
 if __name__ == "__main__":

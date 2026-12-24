@@ -1,5 +1,6 @@
 import sqlite3
 
+from loguru import logger
 from pwdlib import PasswordHash
 
 from src.db.sqlite import get_connection
@@ -41,18 +42,26 @@ def insert_user(user: UserCreate) -> int:
 
         connection.commit()
 
+        logger.success("User created successfully with ID: {}", user_id)
+
         return user_id
+
+    except sqlite3.IntegrityError:
+        connection.rollback()
+        logger.warning("User insertion failed: duplicate or invalid data")
+        raise
 
     except sqlite3.Error:
         connection.rollback()
+        logger.exception("Failed to insert user")
         raise
 
     finally:
         connection.close()
+        logger.debug("User database connection closed")
 
 
 if __name__ == "__main__":
-
     user = UserCreate(
         name="John",
         email="john@gmail.com",
