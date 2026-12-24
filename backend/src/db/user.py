@@ -3,14 +3,14 @@ import sqlite3
 from loguru import logger
 from pwdlib import PasswordHash
 
-from src.db.sqlite import get_connection
 from src.models.user import UserCreate
+
+from src.db.sqlite import Database
 
 password_hash = PasswordHash.recommended()
 
-
 def insert_user(user: UserCreate) -> int:
-    connection = get_connection()
+    connection = Database.get_connection()
 
     try:
         hashed_password = password_hash.hash(user.password)

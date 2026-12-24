@@ -2,12 +2,12 @@ import sqlite3
 
 from loguru import logger
 
-from src.db.sqlite import get_connection
+from src.db.sqlite import Database
 from src.models.product import ProductCreate
 
 
 def insert_product(product: ProductCreate) -> int:
-    connection = get_connection()
+    connection = Database.get_connection()
 
     try:
         price_minor = int(product.price * 100)
