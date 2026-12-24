@@ -27,21 +27,21 @@ class Database:
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS products(
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name VARCHAR(100) NOT NULL CHECK(length(name) >= 2),
-                    sku VARCHAR(50) NOT NULL UNIQUE CHECK(length(sku) >= 3),
+                    name TEXT NOT NULL CHECK(length(name) >= 2),
+                    sku TEXT NOT NULL UNIQUE CHECK(length(sku) >= 3),
                     quantity INTEGER NOT NULL CHECK(quantity >= 0),
                     price_minor INTEGER NOT NULL CHECK(price_minor BETWEEN 1 AND 9999999),
-                    description VARCHAR(500)
+                    description TEXT
                 ) STRICT;
             """)
 
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS users(
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name VARCHAR(100) NOT NULL CHECK(length(name) >= 2),
-                    email VARCHAR(255) NOT NULL UNIQUE,
-                    password VARCHAR(255) NOT NULL,
-                    role VARCHAR(50) NOT NULL
+                    name TEXT NOT NULL CHECK(length(name) >= 2),
+                    email TEXT NOT NULL UNIQUE,
+                    password TEXT NOT NULL,
+                    role TEXT NOT NULL
                 ) STRICT;
             """)
 

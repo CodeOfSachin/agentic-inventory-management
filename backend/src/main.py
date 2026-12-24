@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from src.routers.product import router as product_router
@@ -5,18 +6,22 @@ from src.db.sqlite import Database
 from loguru import logger
 import uvicorn
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    logger.info("Starting application...")
 
-@app.on_event("startup")
-async def startup():
     Database.initialize_database()
+
+    logger.success("Database initialized successfully")
     logger.success("Application started successfully")
 
+    yield
 
-@app.on_event("shutdown")
-async def shutdown():
-    logger.info("Application shutting down")
+    # Shutdown
+    logger.info("Application shutting down...")
 
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(product_router)
 
