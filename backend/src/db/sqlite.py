@@ -2,12 +2,15 @@ import sqlite3
 
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[2]  
+BASE_DIR = Path(__file__).resolve().parents[2]
 DATABASE_PATH = BASE_DIR / "inventory.db"    # backend/inventory.db
 
+
 def get_connection() -> sqlite3.Connection:
-    connection = sqlite3.connect(DATABASE_PATH)     # Opens the database and creates it if it doesn't exist
+    # Opens the database and creates it if it doesn't exist
+    connection = sqlite3.connect(DATABASE_PATH)
     return connection
+
 
 def initialize_database() -> None:
     connection = get_connection()
@@ -23,7 +26,17 @@ def initialize_database() -> None:
             ) STRICT;
         """)
 
-        connection.commit() 
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS users(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL CHECK(length(name) >= 2),
+                email TEXT NOT NULL UNIQUE,
+                password TEXT NOT NULL,
+                role TEXT NOT NULL
+            ) STRICT;
+        """)
+
+        connection.commit()
 
     finally:
         connection.close()

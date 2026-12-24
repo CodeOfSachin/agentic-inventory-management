@@ -4,6 +4,8 @@ uvicorn==0.57.0
 python-dotenv==1.2.4
 strands-agents[openai]==1.70.0
 openai==3.70.0
+pwdlib==0.4.2
+pydantic[email]
 
 # In-process API tests
 httpx2==2.18.1
